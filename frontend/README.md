@@ -1,10 +1,11 @@
-Frontend (React + Vite)
-----------------------
-1. Install:
-   npm install
 
-2. Run:
-   npm run dev -- --port 5174
+frontend-ssr
+
+Quick start:
+1. npm install
+2. npm run dev
 
 Notes:
-- The frontend will default to http://localhost:8000 if VITE_API_BASE_URL is not set.
+- The app is SSR-enabled using vite-plugin-ssr patterns (entry-client / entry-server).
+- TypeScript only. Tailwind CSS for styling. Zustand for state. Zod + react-hook-form for validations.
+- Default backend: http://localhost:8000

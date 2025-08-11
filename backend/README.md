@@ -1,8 +1,16 @@
-Backend (FastAPI) - Postgres only
---------------------------------
-1. Create Postgres DB and user:
+Backend (modular FastAPI - Postgres only)
+----------------------------------------
+Modules:
+- app.db: DB engine/session/base
+- app.models: ORM classes
+- app.schemas: Pydantic schemas
+- app.crud: DB helpers
+- app.services.calorie_service: business logic (USDA API + fuzzy match + cache)
+- app.routers: HTTP endpoints only
+
+Quick start:
+1. Create Postgres DB:
    psql -U postgres -c "CREATE DATABASE nutritrack;"
-   (adjust user/password as needed)
 
 2. Copy env:
    cp .env.example .env
@@ -12,4 +20,4 @@ Backend (FastAPI) - Postgres only
    python -m pip install -r requirements.txt
 
 4. Run:
-   uvicorn main:app --reload
+   uvicorn app.main:app --reload
